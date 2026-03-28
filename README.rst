@@ -18,12 +18,19 @@ services programmatically.
 Installation
 ------------
 
+The current PyPI release (0.1.0) is outdated and may result in runtime errors.
+
+Install the latest working version directly from the repository:
+
+.. code-block:: console
+
+    pipx install git+https://github.com/aboutcode-org/purldb-toolkit
+
+Alternatively, the PyPI version can be installed, but it may not work correctly:
+
 .. code-block:: console
 
     pip install purldb-toolkit
-
-
-Usage
 -----
 
 The purlcli command exposes multiple subcommands. Run this to command to get basic help:
