@@ -12,6 +12,7 @@ from purldb_toolkit.purlcli import get_run_data
 from purldb_toolkit.purlcli import get_project_results
 from purldb_toolkit.purlcli import get_download_url
 from purldb_toolkit.purlcli import get_package
+from purldb_toolkit.purlcli import get_packages_by_set
 
 from purldb_toolkit import purlcli
 
@@ -198,3 +199,20 @@ def test_d2d_command(
         with open("output.json") as f:
             data = json.load(f)
             assert data == {"status": "success", "data": "test_data"}
+
+
+@pytest.mark.parametrize(
+    "api_response",
+    [
+        # PurlDB returned nothing for this PURL
+        {},
+        {"results": []},
+        # the package is known but is not part of any set
+        {"results": [{"package_sets": []}]},
+        {"results": [{"package_sets": None}]},
+    ],
+)
+@patch("purldb_toolkit.purlcli.get_package")
+def test_get_packages_by_set_without_package_sets(mock_get_package, api_response):
+    mock_get_package.return_value = api_response
+    assert list(get_packages_by_set("pkg:npm/foo@1.0.0", "http://example.com/api/")) == []

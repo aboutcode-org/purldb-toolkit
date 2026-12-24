@@ -928,9 +928,10 @@ def get_packages_by_set(purl, purldb_api_url):
     Yield list of D2DPackages for each package_set of a purl.
     """
     package_api_url = get_package(purl, purldb_api_url)
-    package_api_url = package_api_url.get("results")[0]
-    if not package_api_url:
+    results = package_api_url.get("results") or []
+    if not results:
         return
+    package_api_url = results[0]
     for package_set in package_api_url.get("package_sets") or []:
         packages = []
         for package_api_url in package_set.get("packages") or []:
